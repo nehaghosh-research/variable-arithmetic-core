@@ -104,7 +104,7 @@ The saturation results confirm that the full-precision accumulation fix in `weig
 
 ## 4. Hardware Implementation and Verification
 
-The VAC was implemented and verified on the **Xilinx Zynq-7000 (`xc7z020clg400-1`)** using Vivado 2023.2. Implementation was performed in **Out-of-Context (OOC) mode**, validating logic correctness and timing closure independently of physical pin constraints. All reports were generated on **Tue May 12 20:56:02 2026** on `ecs02.poly.edu`.
+The VAC was implemented on the **Xilinx Zynq-7000 (`xc7z020clg400-1`)** using Vivado 2023.2. Implementation was performed in **Out-of-Context (OOC) mode**, independently of physical pin constraints. No clock constraint was applied, so timing closure was not evaluated. All reports were generated on **Tue May 12 20:56:02 2026** on `ecs02.poly.edu`.
 
 ### 4.1 Resource Utilization (`vac_utilization_placed.rpt`)
 
@@ -120,7 +120,7 @@ All 393 registers use synchronous reset, consistent with the RTL's `always_ff @(
 
 ### 4.2 Timing (`vac_timing_summary_routed.rpt`)
 
-The design was implemented without user-specified timing constraints (OOC mode). All 2,241 routable nets were fully routed with zero routing errors (`vac_route_status.rpt`). The timing summary reports a WNS of **∞** (no failing endpoints across 1,979 timing paths), confirming no setup or hold violations exist in the routed netlist.
+The design was implemented without user-specified timing constraints (OOC mode). All 2,241 routable nets were fully routed with zero routing errors (`vac_route_status.rpt`). The timing summary reports a WNS of **∞** across 1,979 endpoints because no paths were constrained. **This does not show that the design meets timing at any clock frequency**: setup and hold timing remain unverified, and the 100 MHz clock used in simulation has not been checked against the routed netlist.
 
 | Metric | Value |
 |--------|-------|
@@ -128,8 +128,8 @@ The design was implemented without user-specified timing constraints (OOC mode).
 | Routable nets | 2,241 |
 | Fully routed nets | 2,241 |
 | Routing errors | 0 |
-| Setup violations (TNS failing endpoints) | 0 |
-| Hold violations (THS failing endpoints) | 0 |
+| Setup timing | Not analyzed (no clock constraint) |
+| Hold timing | Not analyzed (no clock constraint) |
 
 ### 4.3 Power (`vac_power_routed.rpt`)
 
