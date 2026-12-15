@@ -116,3 +116,7 @@ uv run sv_sim --source vac.sv --tb tb_vac_csv.sv
 ```
 
 The logs, output, and results.csv files will be placed in the sim folder. 
+
+## Course credit
+
+This project was completed for NYU Tandon ECE-GY 9463, Advanced Hardware Design. The course materials in this repository come from [sdrangan/hwdesign](https://github.com/sdrangan/hwdesign). My project is in [`labs/project/`](labs/project/).
